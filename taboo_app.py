@@ -641,9 +641,7 @@ def clue_body(game):
         st.markdown(timer_html(game.remaining(), "5rem"), unsafe_allow_html=True)
         st.markdown(card_html(game.card), unsafe_allow_html=True)
         st.write("")
-        st.button(f"⏭ Skip this card ({game.skips_left} left)", on_click=game.skip,
-                  disabled=game.skips_left <= 0, use_container_width=True)
-        st.caption("Don't say the word or any word under it. The host will buzz you!")
+        st.caption("Don't say the word or any word under it. The host will buzz you and skip cards.")
     elif game.phase == "round_over":
         h = game.history[-1]
         st.markdown(f"<div class='tb-big'>⏰ Time!<br>{h['correct']} correct, {h['taboos']} taboo</div>",
@@ -669,7 +667,6 @@ def _on_manual(game):
         st.session_state["manual_giver"] = None
 
 
-@st.fragment(run_every=1)
 def host_timer(game):
     game.tick()
     if game.phase != "playing":
@@ -723,6 +720,7 @@ def ui_ready(game):
     c2.button("🔄 Pick someone else", on_click=game.clear_giver, use_container_width=True)
 
 
+@st.fragment(run_every=1)
 def ui_playing(game):
     left, right = st.columns(2, gap="large")
     with left:
